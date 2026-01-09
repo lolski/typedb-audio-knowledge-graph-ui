@@ -1,49 +1,40 @@
-# RAG with TypeDB MCP
+# Conversation Q&A with TypeDB MCP
 
 ## What is it about
-    - show typedb, typedb-cti and typedb mcp
-    - topic can be anything
-    - prompt engineering for the rag
-        - typedb 3 syntax
-            - look at the 
-    
-    - schema queries
-        - what data may be stored (helped with augmentation)
-        - what data is actually stored (helped with augmentation)
-    - basic queries:
-        "List all attack patterns"
-        "What indicators (IOCs) are tracked?"
-        "What threat actors are in the database?"
-        "What campaigns exist?"
+A RAG (Retrieval Augmented Generation) application that lets you ask questions about conversations stored in TypeDB.
 
-    - relational queries:
-        "show all threat actors and related campaigns"
-        "show all campaigns and related attack patterns"
-        "show all campaigns, related attack patterns and also related threat actors"
-    - noop
-        "What indicators are associated with the Salt Typhoon campaign?" - no
-        "Who is behind the Salt Typhoon campaign?" - no
+- Uses TypeDB MCP Server to query diarisation data
+- Claude API for natural language to TypeQL conversion
+- TypeDB 3.x syntax
 
 ## Components
-- user input (english) to TypeQL converter: LLM guided using prompt augmentation technique
-- knowledge base: in TypeDB, accessible via TypeDB MCP Server
+- **User Input**: Natural language questions about the conversation
+- **LLM (Claude)**: Converts questions to TypeQL queries
+- **Knowledge Base**: Diarisation data in TypeDB (speakers, utterances, topics)
+- **TypeDB MCP Server**: Executes TypeQL queries
 
 ## Setup
 
-```
-# start TypeDB And load STIX
-typedb server
-typedb console --address localhost:1729 --username admin --password password --tls-disabled --script=schema/setup_script.tqls
-.venv/bin/python3 src/main.py --tls-disabled ingest sample/salt_typhoon_stix.json
+```bash
+# 1. Start TypeDB and load schema
+cd ../extractor
+typedb console --address localhost:1729 --username admin --password password --tls-disabled --script=setup_script.tql
 
-# start MCP server
+# 2. Run the extractor to populate data
+.venv/bin/python3 main.py
+
+# 3. Start MCP server
 podman run -p 8001:8001 typedb/typedb-mcp:1.0.0 --typedb-address http://host.docker.internal:8000
 
-# start app
-cd app/
+# 4. Start this app
 .venv/bin/python3 server.py
 
-# open app
-go to http://localhost:3000/ in the browser
-- paste the claude token
+# 5. Open in browser
+# Go to http://localhost:3000/
+# Paste your Claude API key in Configuration
 ```
+
+## Example Questions
+- show the speakers
+- show the conversation
+- show the conversation in a moment by moment style, don't summarise it

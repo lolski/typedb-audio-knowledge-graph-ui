@@ -57,7 +57,7 @@ async function handleQuery() {
 
         if (typeql === 'CANNOT_QUERY') {
             showResponse(
-                'This question cannot be answered with the available threat intelligence data.',
+                'Unable to generate query',
                 '-- No query generated --'
             );
             return;
@@ -133,7 +133,7 @@ async function executeQuery(typeql, mcpUrl) {
             name: 'query',
             arguments: {
                 query: typeql,
-                database: 'stix',
+                database: 'diarisation',
                 transaction_type: 'read'
             }
         }

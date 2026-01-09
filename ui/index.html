@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>STIX Threat Intelligence Q&A</title>
+  <title>Conversation Q&A</title>
   <link rel="stylesheet" href="style.css">
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 </head>
@@ -12,8 +12,8 @@
 <body>
   <div class="container">
     <header>
-      <h1>🔒 STIX Threat Intelligence</h1>
-      <p class="subtitle">Ask questions about cyber threats in natural language</p>
+      <h1>🎤 Conversation Analysis</h1>
+      <p class="subtitle">Ask questions about conversations in natural language</p>
     </header>
 
     <!-- Config Section -->
@@ -35,7 +35,7 @@
     <div class="query-section">
       <div class="input-wrapper">
         <textarea id="questionInput"
-          placeholder="Ask about cyber threats... e.g., 'What attack techniques does Salt Typhoon use?'"
+          placeholder="Ask about the conversation... e.g., 'Who are the speakers?' or 'What topics were discussed?'"
           rows="2"></textarea>
         <button id="askButton" onclick="handleQuery()">
           <span class="btn-text">Ask</span>
@@ -71,7 +71,7 @@
     </div>
 
     <footer>
-      <p>Powered by TypeDB + Claude | Data: STIX 2.1</p>
+      <p>Powered by TypeDB + Claude | Data: Diarisation</p>
     </footer>
   </div>
 
